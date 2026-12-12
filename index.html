@@ -1,1 +1,53 @@
+<!DOCTYPE html>
+<html lang=“te”>
+<head>
+<meta charset=“UTF-8”>
+<meta name=“viewport” content=“width=device-width,initial-scale=1”>
+<title>Prem Cell Point</title>
+<style>
+body{font-family:Arial;background:#eef2f7;margin:0}
+header{background:#123b75;color:white;text-align:center;padding:20px}
+.card{background:white;margin:15px;padding:18px;border-radius:12px}
+input{width:95%;padding:12px;margin:7px 0;box-sizing:border-box}
+button{background:#1456a0;color:white;padding:12px;border:0;border-radius:7px;margin:5px}
+h2{color:#1456a0}
+</style>
+</head>
+<body>
+<header>
+<h1>PREM CELL POINT</h1>
+<p>Mobile Sales & Accessories</p>
+</header>
+<div class=“card”>
+<h2>Customer Billing / కస్టమర్ బిల్లు</h2>
+<input id=“name” placeholder=“Customer Name”>
+<input id=“item” placeholder=“Product Name”>
+<input id=“price” type=“number” placeholder=“Price ₹”>
+<input id=“qty” type=“number” value=“1” placeholder=“Quantity”>
+<button onclick=“makeBill()”>Generate Bill</button>
+<h2 id=“total”>Total: ₹0</h2>
+<button onclick=“window.print()”>Print Bill</button>
+</div>
+<div class=“card”>
+<h2>Daily Sales / రోజువారీ అమ్మకాలు</h2>
+<h2 id=“sales”>₹0</h2>
+</div>
+<script>
+let sales=Number(localStorage.getItem(“sales”)||0);
+document.getElementById(“sales”).innerText=“₹”+sales;
+function makeBill(){
+let p=Number(document.getElementById(“price”).value);
+let q=Number(document.getElementById(“qty”).value);
+if(p<=0||q<=0){alert(“Enter valid price and quantity”);return;}
+let t=p*q;
+sales+=t;
+localStorage.setItem(“sales”,sales);
+document.getElementById(“total”).innerText=“Total: ₹”+t;
+document.getElementById(“sales”).innerText=“₹”+sales;
+}
+</script>
+</body>
+</html>
 
+
+    
